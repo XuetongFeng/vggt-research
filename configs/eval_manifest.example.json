@@ -1,0 +1,52 @@
+{
+  "project": "vggt-research",
+  "version": "0.1.0",
+  "model_family": {
+    "primary": "VGGT",
+    "upstream_repository": "https://github.com/facebookresearch/vggt",
+    "paper": "https://arxiv.org/abs/2503.11651"
+  },
+  "scenes": [
+    {
+      "id": "single_image_001",
+      "input_type": "image-set",
+      "paths": ["images/single_image_001/view_000.jpg"],
+      "bucket": "single-image",
+      "target_outputs": ["camera", "depth", "point_map"],
+      "notes": "Single-image scene for comparison with Depth Pro and Metric3D."
+    },
+    {
+      "id": "indoor_multiview_001",
+      "input_type": "image-set",
+      "paths": [
+        "images/indoor_multiview_001/view_000.jpg",
+        "images/indoor_multiview_001/view_001.jpg",
+        "images/indoor_multiview_001/view_002.jpg"
+      ],
+      "bucket": "indoor-multiview",
+      "target_outputs": ["camera", "depth", "point_map", "tracks"],
+      "notes": "Small indoor image set for camera and point-map consistency."
+    },
+    {
+      "id": "colmap_export_001",
+      "input_type": "image-set",
+      "paths": [
+        "images/colmap_export_001/view_000.jpg",
+        "images/colmap_export_001/view_001.jpg",
+        "images/colmap_export_001/view_002.jpg",
+        "images/colmap_export_001/view_003.jpg"
+      ],
+      "bucket": "colmap-export",
+      "target_outputs": ["camera", "depth", "point_map", "colmap"],
+      "notes": "Scene for testing downstream COLMAP export."
+    }
+  ],
+  "outputs": {
+    "camera_dir": "outputs/cameras",
+    "depth_dir": "outputs/depth",
+    "point_dir": "outputs/points",
+    "track_dir": "outputs/tracks",
+    "metadata_path": "outputs/metadata.json"
+  }
+}
+
